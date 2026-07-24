@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trước khi có Marriott, có một cậu bé 14 tuổi và 3.000 con cừu</title>
+<meta name="description" content="Chân dung J. Willard Marriott (1900 - 1985) và một thế kỷ nước Mỹ đi qua cuộc đời ông.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Trước khi có Marriott, có một cậu bé 14 tuổi và 3.000 con cừu">
+<meta property="og:description" content="Chân dung J. Willard Marriott (1900 - 1985) và một thế kỷ nước Mỹ đi qua cuộc đời ông.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400..800;1,400..600&family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E3E6E0;
+    --paper-2:#D9DDD5;
+    --ink:#16211C;
+    --ink-2:#525E57;
+    --rule:#B7BFB6;
+    --red:#8E2C24;
+    --display:'Petrona', Georgia, 'Times New Roman', serif;
+    --body:'Spectral', Georgia, 'Times New Roman', serif;
+    --util:'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --ruling: repeating-linear-gradient(to bottom, transparent 0 33px, rgba(22,33,28,.035) 33px 34px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:var(--ruling);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:19px;
+    line-height:1.85;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:70ch;margin:0 auto;padding:0 22px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    background-image:repeating-linear-gradient(to bottom, transparent 0 33px, rgba(255,255,255,.045) 33px 34px);
+    padding:clamp(64px,13vw,132px) 0 clamp(48px,8vw,84px);
+    border-bottom:1px solid var(--ink);
+  }
+  .eyebrow{
+    font-family:var(--util);
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#9BA79E;
+    margin:0 0 26px;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:clamp(2.5rem,7.4vw,5rem);
+    line-height:1.03;
+    letter-spacing:-.022em;
+    margin:0 0 28px;
+    text-wrap:balance;
+  }
+  .dek{
+    font-family:var(--body);
+    font-size:clamp(1.05rem,2.2vw,1.28rem);
+    line-height:1.6;
+    color:#BFC8C0;
+    font-weight:300;
+    margin:0 0 46px;
+    max-width:52ch;
+  }
+  .span{display:flex;align-items:center;gap:16px;margin:0 0 14px}
+  .span b{font-family:var(--util);font-weight:500;font-size:.9rem;letter-spacing:.1em;color:var(--paper)}
+  .span i{flex:1;height:1px;background:rgba(255,255,255,.32);display:block}
+  .span-note{
+    font-family:var(--util);font-size:.78rem;letter-spacing:.06em;
+    color:#8D998F;margin:0;
+  }
+
+  /* ---------- STICKY CENTURY RULER ---------- */
+  .ruler{
+    position:sticky;top:0;z-index:50;
+    background:rgba(227,230,224,.93);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .ruler-in{
+    max-width:1000px;margin:0 auto;padding:11px 22px 13px;
+    display:flex;align-items:center;gap:22px;
+  }
+  .readout{flex:0 0 auto;min-width:112px}
+  .readout .y{
+    font-family:var(--util);font-weight:600;font-size:.95rem;
+    letter-spacing:.04em;color:var(--red);display:block;line-height:1.2;
+  }
+  .readout .l{
+    font-family:var(--util);font-weight:400;font-size:.66rem;
+    letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);
+    display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;
+  }
+  .scale{position:relative;flex:1;height:30px}
+  .scale .line{position:absolute;left:0;right:0;top:15px;height:1px;background:var(--rule)}
+  .tick{position:absolute;top:15px;width:1px;height:5px;background:var(--rule);transform:translateX(-.5px)}
+  .tick.dec{height:8px;background:#9AA399}
+  .ev{position:absolute;top:19px;width:1px;height:6px;background:#A9B2A8}
+  .mk{position:absolute;top:6px;width:5px;height:5px;border-radius:50%;background:var(--ink);transform:translateX(-2px)}
+  .cursor{
+    position:absolute;top:2px;left:0;width:2px;height:26px;background:var(--red);
+    transform:translateX(-1px);transition:left .45s cubic-bezier(.22,.61,.36,1);
+  }
+  .cursor::before{
+    content:"";position:absolute;top:-4px;left:-3px;
+    border-left:4px solid transparent;border-right:4px solid transparent;
+    border-top:5px solid var(--red);
+  }
+  .decades{position:relative;height:12px;margin-top:1px}
+  .decades span{
+    position:absolute;transform:translateX(-50%);
+    font-family:var(--util);font-size:.6rem;letter-spacing:.08em;color:#8B948A;
+  }
+
+  /* ---------- ARTICLE ---------- */
+  article{padding:clamp(52px,8vw,96px) 0 0}
+  .part{margin:0 0 clamp(56px,8vw,90px)}
+  .part-head{margin:0 0 30px}
+  .marker{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+  .marker b{
+    font-family:var(--util);font-weight:600;font-size:.78rem;
+    letter-spacing:.16em;color:var(--red);
+  }
+  .marker i{flex:1;height:1px;background:var(--rule);display:block}
+  .part h2{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(1.6rem,3.6vw,2.35rem);
+    line-height:1.16;letter-spacing:-.015em;margin:0;text-wrap:balance;
+  }
+  p{margin:0 0 1.35em}
+  .lede p{font-size:1.06em}
+  .lede > p:first-child::first-letter{
+    float:left;font-family:var(--display);font-weight:800;
+    font-size:4.15em;line-height:.82;margin:.07em .1em 0 -.04em;color:var(--red);
+  }
+  .kicker{
+    font-family:var(--display);font-weight:500;font-style:italic;
+    font-size:clamp(1.28rem,2.7vw,1.62rem);line-height:1.42;
+    border-top:1px solid var(--rule);
+    padding-top:26px;margin-top:34px;color:var(--ink);
+  }
+  .part.open{margin-bottom:clamp(64px,9vw,104px)}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);color:#B9C2BA;
+    background-image:repeating-linear-gradient(to bottom, transparent 0 33px, rgba(255,255,255,.04) 33px 34px);
+    padding:clamp(52px,8vw,84px) 0 clamp(44px,7vw,72px);margin-top:clamp(40px,6vw,72px);
+    font-size:.9rem;line-height:1.7;
+  }
+  footer h3{
+    font-family:var(--util);font-size:.72rem;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;color:#7F8C82;
+    margin:0 0 22px;
+  }
+  footer ol{margin:0 0 42px;padding:0 0 0 1.2em}
+  footer li{margin:0 0 .85em}
+  footer a{color:#D3DBD4;text-decoration:none;border-bottom:1px solid rgba(211,219,212,.3);word-break:break-word}
+  footer a:hover{color:#fff;border-bottom-color:#fff}
+  .byline{
+    border-top:1px solid rgba(255,255,255,.16);padding-top:26px;
+    font-family:var(--util);font-size:.82rem;letter-spacing:.03em;color:#8D998F;
+  }
+  .byline strong{color:var(--paper);font-weight:500}
+
+  a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  @media (max-width:720px){
+    body{font-size:17.5px;line-height:1.8}
+    .readout{min-width:auto}
+    .readout .l{display:none}
+    .decades span.hide-sm{display:none}
+    .ruler-in{gap:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Chân dung</p>
+    <h1>Trước khi có Marriott, có một cậu bé 14 tuổi và 3.000 con cừu</h1>
+    <p class="dek">J. Willard Marriott (1900 - 1985), và một thế kỷ nước Mỹ đi qua cuộc đời ông.</p>
+    <div class="span"><b>1900</b><i></i><b>1985</b></div>
+    <p class="span-note">84 năm. Hai cuộc thế chiến, một cuộc đại khủng hoảng, và 58 năm làm việc gần như không ngơi nghỉ.</p>
+  </div>
+</header>
+
+<nav class="ruler" aria-label="Dòng thời gian">
+  <div class="ruler-in">
+    <div class="readout">
+      <span class="y" id="ro-year">1914</span>
+      <span class="l" id="ro-label">Sân ga Utah</span>
+    </div>
+    <div class="scale" id="scale">
+      <span class="line"></span>
+      <span class="cursor" id="cursor" style="left:15.6%"></span>
+    </div>
+  </div>
+</nav>
+
+<main>
+<article class="wrap">
+
+  <section class="part open lede" data-year="1914" data-label="Sân ga Utah">
+    <p>Mùa hè năm 1914, tại một sân ga nhỏ ở bang Utah, một cậu bé 14 tuổi đứng cạnh những toa tàu chở đầy cừu. Cha cậu giao cho cậu nhiệm vụ áp tải 3.000 con cừu của gia đình đến tận San Francisco để bán - một mình, không người lớn đi kèm.</p>
+    <p>Chuyến đi kéo dài nhiều ngày. Cậu bé ngủ ngay trong toa tàu, canh chừng đàn cừu qua từng chặng dừng, tự lo liệu mọi việc từ nước uống cho gia súc đến giấy tờ giao nhận ở điểm đến. Khi trở về nhà, cậu không kể nhiều. Ở vùng đất ấy, hoàn thành một việc khó là chuyện bình thường, không phải chuyện để khoe.</p>
+    <p>Cậu bé ấy tên là John Willard Marriott. Hơn một thế kỷ sau, cái tên đó được gắn trên hàng nghìn khách sạn khắp thế giới. Nhưng vào buổi sáng hôm ấy ở sân ga, cậu chỉ là một đứa trẻ nhà nông được cha tin tưởng giao cho công việc của một người đàn ông.</p>
+    <p class="kicker">Và có lẽ, mọi thứ vĩ đại về sau đều bắt đầu từ chính niềm tin đó.</p>
+  </section>
+
+  <section class="part" data-year="1900" data-label="Đứa trẻ sinh ra cùng thế kỷ">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN I &nbsp;·&nbsp; 1900</b><i></i></div>
+      <h2>Đứa trẻ sinh ra cùng thế kỷ</h2>
+    </div>
+    <p>J. Willard Marriott sinh ngày 17 tháng 9 năm 1900 tại Marriott Settlement, bang Utah - một khu định cư nhỏ do chính ông cố của ông, một người Anh di cư, lập nên từ năm 1847. Ông là con thứ hai trong gia đình tám người con của Hyrum và Ellen Marriott, những người nông dân Mormon trồng củ cải đường và nuôi cừu.</p>
+    <p>Hãy dừng lại một chút để hình dung nước Mỹ vào năm 1900. Chưa có máy bay, anh em nhà Wright phải ba năm nữa mới cất cánh. Ô tô là thứ xa xỉ hiếm hoi trên đường phố. Phần lớn nước Mỹ vẫn di chuyển bằng ngựa, thắp sáng bằng đèn dầu, và ở những vùng quê như Utah, cuộc sống gần như không khác gì thế kỷ 19.</p>
+    <p>Willard lớn lên trong thế giới đó. Không điện, không nước máy, không có khái niệm ngày nghỉ. Từ nhỏ, cậu đã dậy trước bình minh để chăn cừu, làm đồng, vác củi. Mùa đông ở Utah khắc nghiệt, và những đêm canh đàn cừu giữa đồng trống lạnh giá là một phần tuổi thơ của cậu.</p>
+    <p>Người cha, Hyrum, có một cách dạy con đặc biệt. Ông chỉ nói mình muốn việc gì được hoàn thành, còn làm thế nào thì con trai phải tự tìm ra. Không hướng dẫn từng bước, không kiểm tra liên tục. Chỉ có sự tin tưởng, và kỳ vọng rằng công việc sẽ được làm xong.</p>
+    <p>Chính cách giáo dục ấy đã gieo vào cậu bé một thứ quý hơn mọi tài sản: niềm tin rằng mình có thể tự xoay xở trong bất kỳ hoàn cảnh nào.</p>
+    <p>Năm 13 tuổi, Willard mượn vài mẫu đất bỏ hoang của gia đình, rủ các em cùng trồng rau xà lách. Cuối vụ, cậu thu về 2.000 đô la - một khoản tiền rất lớn vào năm 1913 - và đưa toàn bộ cho cha. Một năm sau là chuyến tàu chở 3.000 con cừu đến San Francisco.</p>
+    <p>Nghèo khó không tự động tạo ra người vĩ đại. Nhưng nghèo khó cộng với trách nhiệm được trao sớm, cộng với một gia đình coi lao động là danh dự, đó là công thức đã nhào nặn nên J. Willard Marriott.</p>
+  </section>
+
+  <section class="part" data-year="1918" data-label="Người bán đồ len">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN II &nbsp;·&nbsp; 1918</b><i></i></div>
+      <h2>Người bán đồ len cho thợ đốn gỗ</h2>
+    </div>
+    <p>Năm 1918, khi Thế chiến thứ nhất đang đi vào hồi kết ở châu Âu, chàng trai 18 tuổi rời Utah lần đầu tiên trong đời để thực hiện hai năm truyền giáo tại vùng New England, theo truyền thống của Giáo hội Các Thánh hữu Ngày sau.</p>
+    <p>Với một đứa con nhà nông chưa từng đi xa, đó là một trường học khắc nghiệt. Gõ cửa từng nhà. Bị từ chối mỗi ngày. Học cách nói chuyện với người lạ, cách giữ vững tinh thần khi liên tục nghe từ "không". Nhiều năm sau, người ta nhận ra rằng những kỹ năng làm nên một người bán hàng giỏi, một người làm dịch vụ giỏi - sự kiên nhẫn, khả năng lắng nghe, sự bền bỉ trước thất bại - đều được ông tôi luyện trong hai năm ấy.</p>
+    <p>Trở về Utah năm 1921, ông làm một việc mà rất ít con nhà nông thời đó dám nghĩ đến: học đại học. Gia đình không có tiền cho việc này, nên ông tự kiếm. Mỗi mùa hè, ông rong ruổi lên vùng Tây Bắc nước Mỹ, bán đồ len cho thợ đốn gỗ trong các lán trại giữa rừng - một công việc vừa vất vả vừa cần sự lì lợm của một người bán hàng thực thụ.</p>
+    <p>Ông học tại Weber College, rồi chuyển lên Đại học Utah, tốt nghiệp năm 1926. Sau đó ông ở lại trường Weber, vừa dạy tiếng Anh vừa làm thủ quỹ. Một tương lai ổn định, an toàn đang mở ra: trở thành thầy giáo, sống cả đời ở Utah.</p>
+    <p>Nhưng có một hình ảnh không chịu rời khỏi tâm trí ông. Trong một lần ghé qua Washington D.C. trên đường trở về từ New England, giữa mùa hè oi bức và ẩm ướt của bờ Đông, ông thấy người ta xếp hàng dài trên vỉa hè chỉ để mua một cốc nước giải khát mát lạnh.</p>
+    <p class="kicker">Người khác nhìn thấy một đám đông khát nước. Ông nhìn thấy một cơ hội.</p>
+  </section>
+
+  <section class="part" data-year="1927" data-label="Alice">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN III &nbsp;·&nbsp; 1927</b><i></i></div>
+      <h2>Alice, một nửa của mọi quyết định</h2>
+    </div>
+    <p>Trong những năm học tại Đại học Utah, Willard gặp Alice Sheets - một cô sinh viên thông minh, sắc sảo, kém ông bảy tuổi. Alice không phải một cô gái tỉnh lẻ bình thường: mẹ bà tái hôn với Reed Smoot, Thượng nghị sĩ Hoa Kỳ và là một trong những nhân vật quyền lực của Washington thời bấy giờ. Alice lớn lên giữa hai thế giới - nền nếp Mormon của Utah và không khí chính trị của thủ đô.</p>
+    <p>Willard và Alice cưới nhau ngày 9 tháng 6 năm 1927. Và tuần trăng mật của họ có lẽ là một trong những tuần trăng mật kỳ lạ nhất lịch sử kinh doanh Mỹ: đôi vợ chồng mới cưới lái chiếc xe Ford Model T cũ kỹ vượt gần 4.000 cây số từ Utah về Washington D.C., không phải để hưởng thụ, mà để đứng quầy bán nước.</p>
+    <p>Bởi vì chỉ ba tuần trước đám cưới, Willard đã cùng người bạn Hugh Colton dồn toàn bộ vốn liếng mở một quầy bán root beer tại thủ đô.</p>
+    <p>Trong suốt gần sáu thập kỷ sau đó, Alice không bao giờ là "người vợ đứng sau". Bà là kế toán trưởng đầu tiên của công ty, người ghi từng khoản thu chi vào sổ, người quản lý dòng tiền trong những năm tháng mà mỗi đô la đều quý. Khi mùa đông đến và chẳng ai còn muốn uống nước lạnh, chính Alice đứng bếp nấu những món ăn nóng kiểu Mexico - chili, tamale - để cứu quầy hàng.</p>
+    <p>Trong lịch sử chính thức của Marriott, vai trò của Alice thường được nhắc đến khiêm tốn. Nhưng những người hiểu chuyện đều biết: phía sau sự bền bỉ của J. Willard là bộ óc tài chính và sự tỉnh táo của Alice. Họ đồng hành trong hôn nhân và trong kinh doanh suốt 58 năm, một sự bền bỉ mà chính nó cũng là một kỳ tích.</p>
+  </section>
+
+  <section class="part" data-year="1927" data-label="Ngày 20 tháng 5 năm 1927">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN IV &nbsp;·&nbsp; 20.5.1927</b><i></i></div>
+      <h2>Ngày 20 tháng 5 năm 1927</h2>
+    </div>
+    <p>Quầy root beer của Willard mở cửa ngày 20 tháng 5 năm 1927, tại số 3128 đại lộ 14, Washington D.C. Chín chiếc ghế. Một máy pha chế. Hai người đàn ông trẻ dồn hết vốn liếng vào một quầy nước vỉa hè.</p>
+    <p>Lịch sử đôi khi có những sự trùng hợp đẹp đến khó tin: đúng buổi sáng hôm đó, ở New York, một phi công trẻ tên Charles Lindbergh cất cánh chiếc máy bay Spirit of St. Louis, bắt đầu chuyến bay một mình vượt Đại Tây Dương đầu tiên trong lịch sử nhân loại. Cả nước Mỹ đổ ra đường phố ăn mừng, và những đám đông phấn khích, khát nước ấy đã trở thành những vị khách đầu tiên của quầy root beer chín ghế.</p>
+    <p>Hai con người, hai hành trình, cùng khởi đầu trong một ngày. Một người bay lên bầu trời và trở thành huyền thoại ngay lập tức. Một người đứng sau quầy nước và mất gần sáu mươi năm để xây dựng di sản của mình. Lịch sử nhớ cả hai.</p>
+    <p>Còn một chi tiết thời đại nữa đáng nhắc: năm 1927, nước Mỹ đang trong thời kỳ Cấm rượu, bán đồ uống có cồn là bất hợp pháp trên toàn quốc. Một người Mormon không uống rượu, mở quán nước ngọt, đúng vào lúc cả nước Mỹ không được phép uống rượu. Đúng người, đúng nghề, đúng thời điểm.</p>
+    <p>Khi mùa đông đầu tiên đến và doanh thu nước giải khát tụt dốc, vợ chồng Marriott bổ sung đồ ăn nóng và đổi tên quán thành The Hot Shoppe. Đó là bước xoay chuyển đầu tiên trong rất nhiều lần công ty tự làm mới mình, một phản xạ thích nghi sẽ lặp đi lặp lại suốt một thế kỷ.</p>
+  </section>
+
+  <section class="part" data-year="1929" data-label="Đại Khủng hoảng">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN V &nbsp;·&nbsp; 1929</b><i></i></div>
+      <h2>Sống sót qua cơn bão lớn nhất</h2>
+    </div>
+    <p>Năm 1929, công ty chính thức đăng ký pháp nhân với tên Hot Shoppes, Inc. Cũng chính năm đó, ngày 29 tháng 10, thị trường chứng khoán Mỹ sụp đổ. Đại Khủng hoảng bắt đầu, cuộc khủng hoảng kinh tế tàn khốc nhất lịch sử hiện đại.</p>
+    <p>Đến năm 1933, cứ bốn người Mỹ trong độ tuổi lao động thì một người thất nghiệp. Ngân hàng phá sản hàng loạt. Ở Washington, phần lớn nhà hàng phải đóng cửa. Người ta xếp hàng nhận súp từ thiện ngay tại thủ đô của quốc gia giàu nhất thế giới.</p>
+    <p>Hot Shoppes không những sống sót, mà còn mở rộng. Không phải nhờ may mắn, mà nhờ một nguyên tắc giản dị: bán đồ ăn ngon, sạch, giá phải chăng - thứ mà người ta vẫn cần ngay cả khi túi tiền cạn kiệt. Khi cả nước thắt lưng buộc bụng, một bữa ăn nóng giá rẻ ở Hot Shoppes là điều xa xỉ nhỏ nhoi mà người lao động còn có thể cho phép mình.</p>
+    <p>Nhưng điều đáng nhớ nhất về Hot Shoppes trong thời Đại Khủng hoảng không nằm ở doanh thu. Giữa lúc các doanh nghiệp sa thải nhân viên không thương tiếc, Willard Marriott thuê hẳn một bác sĩ để chăm sóc sức khỏe cho nhân viên của mình, một việc gần như không doanh nghiệp nhỏ nào thời đó làm. Ông hiểu một điều mà nhiều thập kỷ sau các trường kinh doanh mới dạy: nhân viên được chăm lo sẽ chăm lo cho khách hàng.</p>
+    <p>Triết lý ấy không sinh ra trong phòng họp. Nó sinh ra từ ký ức của một cậu bé từng làm việc quần quật ngoài đồng và hiểu thế nào là được tin tưởng, được tôn trọng. Ông từng là người lao động trước khi là người sử dụng lao động, và ông không bao giờ quên điều đó.</p>
+  </section>
+
+  <section class="part" data-year="1937" data-label="In-Flite Catering">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN VI &nbsp;·&nbsp; 1937</b><i></i></div>
+      <h2>Nhìn lên bầu trời trước cả nước Mỹ</h2>
+    </div>
+    <p>Năm 1937, tại một cửa hàng Hot Shoppes nằm gần sân bay Hoover - sân bay chính của Washington thời đó, vị trí ngày nay chính là tòa nhà Lầu Năm Góc - Willard để ý một điều nhỏ: hành khách máy bay thường ghé quán mua đồ ăn hộp mang lên chuyến bay.</p>
+    <p>Cần nhớ rằng năm 1937, hàng không thương mại còn cực kỳ sơ khai. Đi máy bay là đặc quyền của giới giàu, máy bay không có bếp, và không hãng nào phục vụ ăn uống trên không. Với hầu hết mọi người, đó chỉ là một bất tiện nhỏ của một phương tiện xa xỉ.</p>
+    <p>Willard nhìn thấy thứ khác. Ông chủ động tìm đến các hãng hàng không Eastern, American và Capital Airlines, và đề xuất: hãy để Hot Shoppes chuẩn bị suất ăn đóng hộp, giao thẳng lên máy bay cho hành khách. Các hãng đồng ý. Dịch vụ In-Flite Catering ra đời.</p>
+    <p>Bằng một quan sát nhỏ trên vỉa hè, người đàn ông xuất thân từ trại cừu Utah đã khai sinh cả một ngành công nghiệp - ngành suất ăn hàng không - mà ngày nay phục vụ hàng tỷ lượt hành khách mỗi năm trên toàn thế giới.</p>
+    <p>Rồi Thế chiến thứ hai ập đến. Nước Mỹ chuyển mình thành công xưởng khổng lồ của phe Đồng minh, hàng triệu công nhân đổ về các nhà máy quốc phòng làm việc ba ca liên tục. Và ai đó phải lo cho những con người ấy ăn. Hot Shoppes nhận nhiệm vụ vận hành bếp ăn công nghiệp cho các nhà máy quốc phòng, nấu hàng nghìn suất ăn mỗi ngày cho những người đang chế tạo máy bay và vũ khí cho cuộc chiến.</p>
+    <p>Từ chín chiếc ghế đến bếp ăn cho cỗ máy chiến tranh của cả một quốc gia, trong vòng chưa đầy hai mươi năm. Cuộc đời của Willard Marriott, bằng một cách kỳ lạ, luôn chạy song song với những bước ngoặt lớn nhất của nước Mỹ.</p>
+  </section>
+
+  <section class="part" data-year="1957" data-label="Twin Bridges Motor Hotel">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN VII &nbsp;·&nbsp; 1957</b><i></i></div>
+      <h2>Nước Mỹ trên bánh xe, và cú đặt cược năm 57 tuổi</h2>
+    </div>
+    <p>Nước Mỹ sau chiến tranh là một quốc gia hoàn toàn khác. Kinh tế bùng nổ. Tầng lớp trung lưu phình to. Và quan trọng nhất: người Mỹ bắt đầu sở hữu ô tô hàng loạt. Năm 1956, Tổng thống Eisenhower ký đạo luật xây dựng hệ thống xa lộ liên bang, mạng lưới đường cao tốc khổng lồ sẽ thay đổi vĩnh viễn cách người Mỹ sống, làm việc và du lịch.</p>
+    <p>Cả một quốc gia bắt đầu di chuyển. Và những con người di chuyển ấy cần chỗ ngủ.</p>
+    <p>Willard đã chuẩn bị cho khoảnh khắc này từ trước. Năm 1953, Hot Shoppes phát hành cổ phiếu lần đầu ra công chúng với giá 10,25 đô la một cổ phiếu. Toàn bộ số cổ phiếu bán hết trong vòng hai giờ đồng hồ, Phố Wall đặt cược vào gia đình Marriott. Số vốn huy động được sẽ tài trợ cho bước nhảy lớn nhất trong lịch sử công ty.</p>
+    <p>Năm 1957, Twin Bridges Motor Hotel khai trương tại Arlington, bang Virginia, ngay cửa ngõ Washington - khách sạn đầu tiên mang tên Marriott, với 365 phòng, thiết kế cho thời đại ô tô: khách lái xe đến tận cửa, nhận phòng không cần rời khỏi xe.</p>
+    <p>Hãy dừng lại ở con số này: Willard Marriott mở khách sạn đầu tiên ở tuổi 57, sau tròn 30 năm làm nghề ẩm thực. Ba mươi năm học nghề phục vụ, học cách vận hành, học cách quản lý con người, trước khi bước vào lĩnh vực sẽ khiến tên ông trở thành bất tử. Ông không vội. Ông chưa bao giờ vội.</p>
+    <p class="kicker">Trong một thời đại tôn sùng những cú đổi đời chớp nhoáng, cuộc đời ông là lời nhắc nhở ngược dòng: những thứ thật sự lớn lao đều cần thời gian rất dài để chín.</p>
+  </section>
+
+  <section class="part" data-year="1964" data-label="Chuyển giao thế hệ">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN VIII &nbsp;·&nbsp; 1964</b><i></i></div>
+      <h2>Người con trai, và cuộc chuyển giao không êm ả</h2>
+    </div>
+    <p>Bill Marriott Jr. sinh năm 1932, giữa thời Đại Khủng hoảng, khi cha mẹ cậu vẫn đang vật lộn với những cửa hàng Hot Shoppes đầu tiên. Tuổi thơ của cậu không phải tuổi thơ của một "cậu ấm": những năm trung học và đại học, Bill Jr. làm đủ mọi việc trong nhà hàng của gia đình, từ rửa bát, nướng bánh đến đứng quầy.</p>
+    <p>Đó là cách người cha dạy con, đúng như cách ông nội Hyrum từng dạy ông: trao việc thật, trách nhiệm thật, không có lối tắt. Muốn hiểu ngành dịch vụ, phải bắt đầu từ chỗ thấp nhất của nó.</p>
+    <p>Bill Jr. học ngành tài chính - ngân hàng tại Đại học Utah, phục vụ trong Hải quân Hoa Kỳ, cưới bà Donna Garff năm 1955, rồi chính thức gia nhập công ty năm 1956. Chỉ một năm sau, khi Twin Bridges khai trương, người cha giao cho con trai 25 tuổi trọng trách trông coi mảng khách sạn non trẻ.</p>
+    <p>Nhưng sẽ là tô hồng nếu nói cuộc chuyển giao giữa hai cha con diễn ra êm đềm. Sự thật phức tạp hơn, và chính vì phức tạp nên nó đáng để kể.</p>
+    <p>Willard là sản phẩm của Đại Khủng hoảng. Ông sợ nợ nần đến tận xương tủy, tin vào việc sở hữu chắc chắn từng tài sản, và luôn muốn tăng trưởng chậm mà chắc. Bill Jr. thuộc về một thế hệ khác, thế hệ nhìn thấy nước Mỹ hậu chiến bùng nổ và tin rằng cơ hội không chờ đợi ai. Người con muốn vay để xây khách sạn nhanh hơn, nhiều hơn. Người cha nhìn những khoản vay ấy và thấy lại bóng ma năm 1929.</p>
+    <p>Trong hồi ký của mình, Bill Jr. kể lại rằng cha ông là một người cực kỳ khó làm hài lòng - yêu thương sâu sắc nhưng khắt khe đến nghiệt ngã, và hai cha con đã tranh luận căng thẳng suốt nhiều năm về hướng đi của công ty. Có những bức thư người cha viết cho con trai đầy lo âu, thậm chí bi quan về những kế hoạch mở rộng táo bạo.</p>
+    <p>Vậy mà, và đây là điều làm nên sự lớn lao của cả hai, người cha vẫn trao quyền. Năm 1964, ông đưa Bill Jr. lên làm Chủ tịch công ty khi con trai mới 32 tuổi. Năm 1972, ông trao luôn chiếc ghế Tổng Giám đốc điều hành. Ông không đồng ý với mọi quyết định của con, nhưng ông tin vào con người mà mình đã rèn giũa.</p>
+    <p>Bill Jr. sau đó làm điều mà lịch sử kinh doanh Mỹ ghi nhận như một trong những nước đi chiến lược xuất sắc nhất ngành khách sạn: cuối thập niên 1970, ông chuyển công ty từ mô hình sở hữu khách sạn sang mô hình quản lý và nhượng quyền. Marriott không cần bỏ vốn xây từng tòa nhà nữa, họ bán thứ giá trị nhất mình có: hệ thống vận hành và văn hóa phục vụ. Tốc độ tăng trưởng bùng nổ.</p>
+    <p>Khi Bill Jr. nhận ghế CEO năm 1972, Marriott có khoảng một chục khách sạn. Khi ông rời ghế bốn mươi năm sau, con số ấy là hơn 3.800. Nhưng nền móng của tất cả - triết lý con người, kỷ luật vận hành, sự ám ảnh với từng chi tiết - đều là di sản trực tiếp từ người cha.</p>
+  </section>
+
+  <section class="part" data-year="1985" data-label="Ông già vẫn đi kiểm tra bếp">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN IX &nbsp;·&nbsp; 1985</b><i></i></div>
+      <h2>Ông già vẫn đi kiểm tra bếp</h2>
+    </div>
+    <p>Ngay cả khi đã trao quyền điều hành cho con, Willard chưa bao giờ thực sự nghỉ hưu. Ông giữ vai trò Chủ tịch Hội đồng quản trị và tiếp tục làm điều ông đã làm suốt đời: xuất hiện ở các nhà hàng, khách sạn, đi thẳng vào bếp, kiểm tra từng góc khuất, đọc từng phiếu góp ý của khách.</p>
+    <p>Với ông, không có chi tiết nào là nhỏ. Một sàn bếp chưa sạch, một món ăn nguội, một nhân viên không được chào hỏi tử tế, tất cả đều là chuyện lớn, vì trải nghiệm của khách được tạo nên từ chính những điều đó. Các quản lý khách sạn kể rằng những chuyến thăm của "ông già" vừa đáng sợ vừa đáng quý: đáng sợ vì không gì lọt qua mắt ông, đáng quý vì ông nhớ tên từng người đầu bếp, từng người dọn phòng.</p>
+    <p>Vị thế của ông trong xã hội Mỹ cũng vượt xa khỏi ngành khách sạn. Ông hai lần làm Chủ tịch Ủy ban tổ chức lễ nhậm chức Tổng thống Hoa Kỳ, và năm 1970, theo đề nghị của Tổng thống Nixon, ông đứng ra tổ chức ngày hội "Honor America Day" tại thủ đô. Cậu bé chăn cừu ở Utah, bằng một hành trình không ai hình dung nổi, đã trở thành một trong những công dân được kính trọng nhất của nước Mỹ.</p>
+    <p>Sức khỏe ông suy giảm dần qua nhiều cơn đau tim. Các bác sĩ liên tục khuyên ông nghỉ ngơi. Ông chưa bao giờ thực sự nghe theo.</p>
+    <p>J. Willard Marriott qua đời ngày 13 tháng 8 năm 1985 tại ngôi nhà nghỉ hè ở New Hampshire, hưởng thọ 84 tuổi, sau 58 năm làm việc gần như không ngơi nghỉ, tính từ ngày khai trương quầy nước chín ghế.</p>
+  </section>
+
+  <section class="part" data-year="1988" data-label="Di sản">
+    <div class="part-head">
+      <div class="marker"><b>PHẦN X &nbsp;·&nbsp; DI SẢN</b><i></i></div>
+      <h2>Di sản, và một suy ngẫm</h2>
+    </div>
+    <p>Alice sống thêm mười lăm năm nữa, chứng kiến công ty mà bà từng ghi sổ bằng tay vươn ra toàn cầu, và qua đời năm 2000 ở tuổi 92. Bill Jr. tiếp tục dẫn dắt Marriott qua những cột mốc mà cha ông chưa kịp thấy: tách công ty năm 1993, thương vụ mua lại Starwood năm 2016 đưa Westin, Sheraton, St. Regis về chung một mái nhà, và vị trí tập đoàn khách sạn lớn nhất thế giới với khoảng 8.000 khách sạn, 30 thương hiệu, gần 140 quốc gia và vùng lãnh thổ.</p>
+    <p>Nhưng những con số ấy, dù ấn tượng đến đâu, không phải di sản thật sự của J. Willard Marriott.</p>
+    <p>Di sản thật sự của ông là một niềm tin vẫn được nhắc lại mỗi ngày, trong mỗi buổi họp đầu ca, tại mỗi khách sạn Marriott trên thế giới: đặt con người lên trước - Put People First. Hãy chăm lo cho nhân viên, họ sẽ chăm lo cho khách hàng, và khách hàng sẽ quay trở lại. Một câu nói nghe đơn giản đến mức dễ bị xem là khẩu hiệu, cho đến khi ta biết nó được viết bằng 58 năm đời người.</p>
+    <p>Cuộc đời ông cũng là một lát cắt trọn vẹn của thế kỷ 20. Ông sinh ra khi nước Mỹ còn đi ngựa, và ra đi khi nước Mỹ đã đưa người lên mặt trăng từ lâu. Ông đi qua hai cuộc thế chiến, một cuộc đại khủng hoảng, thời Cấm rượu, thời bùng nổ xa lộ, thời hoàng kim của hàng không, và ở mỗi khúc quanh của lịch sử, ông đều tìm thấy một cách để phục vụ: một cốc nước mát trong ngày hè 1927, một bữa ăn rẻ trong cơn khủng hoảng, một suất ăn trên máy bay, một bữa cơm ca đêm cho công nhân quốc phòng, một căn phòng sạch sẽ cho gia đình Mỹ trên đường xa lộ.</p>
+    <p>Ông không đi trước thời đại. Ông làm điều khó hơn: lắng nghe thời đại của mình đủ kỹ để biết nó đang cần gì.</p>
+    <p>Cuộc đời J. Willard Marriott khiến ta phải nghĩ lại về hai chữ "phi thường". Ông không có đặc quyền, ông sinh ra trong một trại cừu. Ông không có ý tưởng thiên tài, root beer là đồ nhượng quyền, khách sạn thì người khác đã làm trước. Ông không có khoảnh khắc đổi đời nào cả.</p>
+    <p>Ông chỉ có một tuổi thơ dạy ông chịu trách nhiệm, một người vợ đồng lòng, một người con được rèn đúng cách, và thói quen làm những việc bình thường một cách tử tế, kỷ luật, ngày này qua ngày khác, trong suốt gần sáu mươi năm.</p>
+    <p class="kicker">Có lẽ sự vĩ đại thật sự trông giống như vậy: không phải một cú nhảy vọt, mà là hàng nghìn bước chân đều đặn của một người không bao giờ bỏ cuộc, bắt đầu từ một sân ga ở Utah, nơi một cậu bé 14 tuổi đứng cạnh 3.000 con cừu, và không hề biết rằng mình đang bước những bước đầu tiên của một hành trình dài trăm năm.</p>
+  </section>
+
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>Nguồn tham khảo</h3>
+    <ol>
+      <li>Marriott International - J. Willard Marriott: <a href="https://www.marriott.com/culture-and-values/j-willard-marriott.mi">marriott.com/culture-and-values/j-willard-marriott.mi</a></li>
+      <li>Marriott International - J.W. Marriott, Jr.: <a href="https://www.marriott.com/culture-and-values/jw-marriott-jr.mi">marriott.com/culture-and-values/jw-marriott-jr.mi</a></li>
+      <li>Utah History Encyclopedia - John Willard Marriott: <a href="https://www.uen.org/utah_history_encyclopedia/m/MARRIOTT_JOHN.shtml">uen.org/utah_history_encyclopedia</a></li>
+      <li>Archives West - J. Willard and Alice Sheets Marriott papers: <a href="https://archiveswest.orbiscascade.org/ark:/80444/xv72634">archiveswest.orbiscascade.org</a></li>
+      <li>Wikipedia - J. Willard Marriott: <a href="https://en.wikipedia.org/wiki/J._Willard_Marriott">en.wikipedia.org/wiki/J._Willard_Marriott</a></li>
+      <li>O'Brien, Robert - <em>Marriott: The J. Willard Marriott Story</em> (1977); Marriott, J.W. Jr. - <em>The Spirit to Serve</em> (1997)</li>
+    </ol>
+    <p class="byline">Biên soạn và chia sẻ bởi <strong>Kris in L&amp;D</strong></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var START = 1900, END = 1992, SPAN = END - START;
+  function pct(y){ return Math.max(0, Math.min(100, (y - START) / SPAN * 100)); }
+
+  /* Mốc đời J. Willard Marriott (chấm trên vạch) */
+  var life = [
+    [1900,'Sinh ra tại Utah'],
+    [1914,'Áp tải 3.000 con cừu'],
+    [1927,'Quầy root beer chín ghế'],
+    [1937,'In-Flite Catering'],
+    [1957,'Khách sạn đầu tiên'],
+    [1985,'Qua đời']
+  ];
+  /* Mốc lịch sử nước Mỹ (vạch dưới) */
+  var usa = [
+    [1917,'Mỹ tham chiến Thế chiến I'],
+    [1920,'Thời kỳ Cấm rượu'],
+    [1929,'Đại Khủng hoảng'],
+    [1941,'Thế chiến II'],
+    [1956,'Xa lộ liên bang'],
+    [1969,'Người lên mặt trăng']
+  ];
+
+  var scale = document.getElementById('scale');
+  var frag = document.createDocumentFragment();
+
+  usa.forEach(function(e){
+    var s = document.createElement('span');
+    s.className = 'ev'; s.style.left = pct(e[0]) + '%';
+    s.title = e[0] + ' - ' + e[1];
+    frag.appendChild(s);
+  });
+  life.forEach(function(e){
+    var s = document.createElement('span');
+    s.className = 'mk'; s.style.left = pct(e[0]) + '%';
+    s.title = e[0] + ' - ' + e[1];
+    frag.appendChild(s);
+  });
+  for (var y = 1900; y <= 1990; y += 10){
+    var t = document.createElement('span');
+    t.className = 'tick dec'; t.style.left = pct(y) + '%';
+    frag.appendChild(t);
+  }
+  scale.appendChild(frag);
+
+  var cursor = document.getElementById('cursor');
+  var roY = document.getElementById('ro-year');
+  var roL = document.getElementById('ro-label');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-year]'));
+  var current = null;
+
+  function activate(sec){
+    if (sec === current) return;
+    current = sec;
+    var y = parseInt(sec.getAttribute('data-year'), 10);
+    cursor.style.left = pct(y) + '%';
+    roY.textContent = (y === 1988 ? 'Di sản' : y);
+    roL.textContent = sec.getAttribute('data-label');
+  }
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) activate(en.target);
+      });
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+
+</body>
+</html>
